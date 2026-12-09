@@ -1,18 +1,25 @@
 # Python Pool
 
-My work for the 42 Python Piscine: 12 days of Python exercises.
+My work for the Python branch of the 42 holygraph: 13 subjects.
 
-| Day | Status |
-|-----|--------|
-| day00 | ⬜ |
-| day01 | ⬜ |
-| day02 | ⬜ |
-| day03 | ⬜ |
-| day04 | ⬜ |
-| day05 | ⬜ |
-| day06 | ⬜ |
-| day07 | ⬜ |
-| day08 | ⬜ |
-| day09 | ⬜ |
-| day10 | ⬜ |
-| day11 | ⬜ |
+## Modules
+
+| Module | Status |
+|--------|--------|
+| Python Module 00 | 🔓 In progress |
+| Python Module 01 | 🔒 |
+| Python Module 02 | 🔒 |
+| Python Module 03 | 🔒 |
+| Python Module 04 | 🔒 |
+| Python Module 05 | 🔒 |
+| Python Module 05 bis | 🔒 |
+| Python Module 06 | 🔒 |
+| Python Module 06 bis | 🔒 |
+| Python Module 07 | 🔒 |
+| Python Module 08 | 🔒 |
+| Python Module 09 | 🔒 |
+| Python Module 10 | 🔒 |
+
+Modules 00 to 10 are done in order. 05 bis and 06 bis are side modules.
+
+Legend: 🔒 locked · 🔓 in progress · ✅ validated
