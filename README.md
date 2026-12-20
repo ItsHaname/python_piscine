@@ -2,6 +2,8 @@
 
 My work for the Python branch of the 42 holygraph.
 
+📖 **Site:** https://itshaname.github.io/python_pool/ (what I learned, module by module, in French and English; source in `docs/`). To add a module: [AJOUTER-UN-JOUR.md](AJOUTER-UN-JOUR.md).
+
 ## Modules
 
 - Python Module 00
