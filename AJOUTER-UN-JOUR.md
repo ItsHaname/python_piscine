@@ -25,11 +25,13 @@ Dans la page, chaque capture est un `<figure class="shot">` qui pointe vers `../
 ## 3. Activer le module dans la liste
 
 Dans `docs/modules.js`, sur la ligne du module :
-- mets `active: true` ;
-- remplis `title` et `desc` en FR et en EN ;
+- `status` : `"wip"` (En cours) puis `"done"` (Terminé ✓) ;
+- `page: true` quand la page de notes existe ;
+- `code` : le nom du dossier dans le dépôt (ex. `python01`) ;
+- remplis `title` et `desc` en FR et en EN (copie le modèle de la ligne du Module 00) ;
 - mets la même couleur que `--c` dans la page.
 
-La carte apparaît alors sur l'accueil et les liens précédent / suivant se mettent à jour tout seuls.
+La carte se met à jour sur l'accueil (badge, lien « Mes notes », lien « Code sur GitHub ») et les liens précédent / suivant aussi.
 
 ## 4. Vérifier en FR et en EN
 

@@ -108,3 +108,7 @@ html[lang="fr"] [data-l="en"],html:not([lang="fr"]) [data-l="fr"]{display:none}
 @media(max-width:600px){.welcome{padding:22px 20px}}
 @media(prefers-reduced-motion:reduce){.welcome,.welcome-overlay{animation:none}}
 .article img{display:block;max-width:100%;height:auto;margin:14px auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.status.wip{color:#1d4ed8;background:#dbeafe}
+.card.mod{display:flex;flex-direction:column}.card.mod p{flex:1}
+.go.links{display:flex;flex-wrap:wrap;gap:8px 18px}.go.links a{color:var(--c);text-decoration:none}.go.links a:hover{text-decoration:underline}
+.card.todo-card{background:#fbfcfe}.card.todo-card h3{color:var(--muted)}
