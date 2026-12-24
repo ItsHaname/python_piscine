@@ -1,0 +1,1384 @@
+<!DOCTYPE html><html lang="en" data-title-fr="Introduction à Python · Piscine Python"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Python · Python Piscine</title><meta name="description" content="Python Piscine at 1337 by Hanane AIT BAH: an introduction to Python in 8 topics, with diagrams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f172a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22Arial%22 font-size=%2213%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EHA%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="wrap bar"><a class="logo" href="../index.html"><span class="av">HA</span><span>Hanane AIT BAH<small><span data-l="en">Python Piscine</span><span data-l="fr">Piscine Python</span> · 1337</small></span></a>
+<nav><a href="../index.html#modules">Modules</a><a href="https://github.com/ItsHaname/python_pool">Code</a><a href="https://itshaname.github.io/Born2beroot/">Born2beroot</a><a href="https://itshaname.github.io/">← Cyberia</a><button class="lang" type="button" aria-label="Passer en français">FR</button><a class="btn" href="https://github.com/ItsHaname">GitHub</a></nav></div></header>
+<main class="wrap page" style="--c:#2563eb">
+<a class="back" href="../index.html#modules"><span data-l="en">← All modules</span><span data-l="fr">← Tous les modules</span></a>
+<div class="intro-hero"><span class="py" aria-hidden="true">&gt;&gt;&gt;</span><div><div class="lbl"><span data-l="en">Start here</span><span data-l="fr">À lire en premier</span></div><h1><span data-l="en">Introduction to Python</span><span data-l="fr">Introduction à Python</span></h1><p><span data-l="en">How Python runs my code and what happens in memory, in 8 topics.</span><span data-l="fr">Comment Python exécute mon code et ce qui se passe en mémoire, en 8 axes.</span></p></div></div>
+
+<!-- ===================== ENGLISH ===================== -->
+<nav class="axes" data-l="en" aria-label="Contents"><a class="axe-card" href="#axis-1" style="--c:#2563eb"><span class="num" aria-hidden="true">1</span><span>Compiled or interpreted?</span></a><a class="axe-card" href="#axis-2" style="--c:#15803d"><span class="num" aria-hidden="true">2</span><span>Variables and memory</span></a><a class="axe-card" href="#axis-3" style="--c:#7c3aed"><span class="num" aria-hidden="true">3</span><span>Everything is an object</span></a><a class="axe-card" href="#axis-4" style="--c:#c2410c"><span class="num" aria-hidden="true">4</span><span>Mutable or immutable?</span></a><a class="axe-card" href="#axis-5" style="--c:#0f766e"><span class="num" aria-hidden="true">5</span><span>Dynamic but strong typing</span></a><a class="axe-card" href="#axis-6" style="--c:#be123c"><span class="num" aria-hidden="true">6</span><span>How does a function receive its arguments?</span></a><a class="axe-card" href="#axis-7" style="--c:#4f46e5"><span class="num" aria-hidden="true">7</span><span>The call stack and recursion</span></a><a class="axe-card" href="#axis-8" style="--c:#b45309"><span class="num" aria-hidden="true">8</span><span>Did you know?</span></a></nav>
+<div class="layout intro" data-l="en"><nav class="toc"><b>On this page</b><a href="#axis-1" style="--c:#2563eb">1. Compiled or interpreted?</a><a href="#axis-2" style="--c:#15803d">2. Variables and memory</a><a href="#axis-3" style="--c:#7c3aed">3. Everything is an object</a><a href="#axis-4" style="--c:#c2410c">4. Mutable or immutable?</a><a href="#axis-5" style="--c:#0f766e">5. Dynamic but strong typing</a><a href="#axis-6" style="--c:#be123c">6. How does a function receive its arguments?</a><a href="#axis-7" style="--c:#4f46e5">7. The call stack and recursion</a><a href="#axis-8" style="--c:#b45309">8. Did you know?</a></nav><div class="axes-body">
+<section class="axe" id="axis-1" style="--c:#2563eb">
+<div class="axe-head"><span class="num" aria-hidden="true">1</span><div><span class="lbl">Topic 1</span><h2>Is Python compiled or interpreted?</h2></div><span class="deco" aria-hidden="true">⚙️</span></div>
+<div class="article"><figure class="schema"><img src="../assets/introduction/axe1-trajet-du-code-en.svg" alt="The journey of my code" width="680" height="170" loading="lazy"></figure>
+<h3>What is bytecode?</h3>
+<p>It is a <strong>list of small, simple instructions</strong> that Python makes from my code. For example, <code>x = a + b</code> becomes:</p>
+<div class="code"><span class="lang-tag">Bytecode</span><pre><code><span class="k">LOAD_NAME</span>   a    takes the value of a
+<span class="k">LOAD_NAME</span>   b    takes the value of b
+<span class="k">BINARY_OP</span>   +    adds the two
+<span class="k">STORE_NAME</span>  x    stores the result in x
+</code></pre></div>
+<p>My processor does not understand these instructions. They are made for the PVM.</p>
+<h3>What is the PVM?</h3>
+<p><em>Python Virtual Machine</em>: it is the <strong>program that reads the bytecode and does what is written</strong>. It is inside <code>python3</code>, so I have nothing more to install. It always repeats the same loop:</p>
+<ol>
+<li>I read an instruction.</li>
+<li>I execute it.</li>
+<li>I move on to the next one.</li>
+</ol>
+<p>We say "virtual" because it plays the role of a processor, but it is software.</p>
+<p><strong>In one sentence:</strong> the bytecode is the list of things to do, and the PVM is the one that does them.</p>
+<p>Here is the PVM at work, with <code>a = 2</code> and <code>b = 3</code>. It puts its values on a <strong>stack</strong>, like a stack of plates.</p>
+<figure class="schema"><img src="../assets/introduction/axe1-pvm-pile-en.svg" alt="The PVM executes x = a + b" width="680" height="205" loading="lazy"></figure>
+<h3>What is <code>__pycache__</code>?</h3>
+<p><strong>The idea: do not do the same work twice.</strong> Imagine I am translating a text. The first time, I translate it and <strong>I keep my translation in a drawer</strong>. The next time, if the text has not changed, I take the translation back out of the drawer.</p>
+<ul>
+<li>The text is my <code>.py</code> file.</li>
+<li>The translation is the bytecode.</li>
+<li>The drawer is the <code>__pycache__</code> folder.</li>
+</ul>
+<p><em>Cache</em> means: "I keep this here to go faster next time".</p>
+<figure class="schema"><img src="../assets/introduction/axe1-pycache-en.svg" alt="What happens at each launch" width="680" height="335" loading="lazy"></figure>
+<p><strong>Python skips the compilation, not the interpretation:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Compilation (<code>.py</code> → bytecode)</th>
+<th>Interpretation (the PVM executes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st launch</td>
+<td>✅ yes</td>
+<td>✅ yes</td>
+</tr>
+<tr>
+<td>2nd launch, imported file not modified</td>
+<td>❌ skipped</td>
+<td>✅ yes</td>
+</tr>
+<tr>
+<td>After a change</td>
+<td>✅ yes</td>
+<td>✅ yes</td>
+</tr>
+</tbody>
+</table>
+<p><code>__pycache__</code> keeps the <strong>bytecode</strong>, not the result of the program. It is like a recipe that is already translated: I no longer need to translate it, but I still have to <strong>cook</strong> every time.</p>
+<ul>
+<li>Only the <strong>startup</strong> is faster. The program itself does not run faster.</li>
+<li>Only <strong>imported</strong> files are kept there, not the one I launch myself.</li>
+<li>Python makes this folder. I can delete it, it will come back. So I do not submit it in my Git repository.</li>
+</ul>
+<h3>The PVM is a program written in C</h3>
+<p>In CPython, the usual version of Python, the PVM is written in C, then compiled to machine code. So the processor executes <strong>the PVM</strong>, and the PVM executes <strong>my bytecode</strong>.</p>
+<h3>What is CPython?</h3>
+<p>It is not a new language: <strong>CPython is the <code>python3</code> program</strong> I already use. It is the official version of Python, and it is <strong>written in C</strong>. It contains the bytecode compiler and the PVM.</p>
+<ul>
+<li><strong>Python</strong> is the <strong>language</strong>: the rules.</li>
+<li><strong>CPython</strong> is a <strong>program</strong> that understands these rules, like <code>gcc</code> for C.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Programs that understand it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td><code>gcc</code>, <code>clang</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><strong>CPython</strong>, PyPy, MicroPython</td>
+</tr>
+</tbody>
+</table>
+<div class="code"><span class="lang-tag">Terminal</span><pre><code>python3 -c <span class="s">"import platform; print(platform.python_implementation())"</span>   <span class="m"># CPython</span>
+</code></pre></div>
+<p>Not to be confused with <strong>Cython</strong> (without the P), another tool that is used to produce C code.</p>
+<h3>So why do we say "interpreted"?</h3>
+<p>There is a compilation, but the result is executed by the PVM, not directly by the CPU. Also, this compilation is hidden: I just type <code>python3 code.py</code>.</p>
+<h3>And why do we say "both" for Java?</h3>
+<p>Technically, we could say it for Python too! The difference mostly comes from these points:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python (CPython)</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compilation</td>
+<td>automatic, hidden</td>
+<td>visible step: <code>javac Main.java</code></td>
+</tr>
+<tr>
+<td>What I give to others</td>
+<td>often the <code>.py</code></td>
+<td>the bytecode: <code>.class</code> or <code>.jar</code></td>
+</tr>
+<tr>
+<td>Types checked</td>
+<td>at run time</td>
+<td>mostly at compile time</td>
+</tr>
+<tr>
+<td>Machine code</td>
+<td>no, in general</td>
+<td>yes, for code that is used often, thanks to the <strong>JIT</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>JIT</strong> (<em>Just In Time</em>) translates the parts that repeat often into machine code, while the program runs. CPython has had one since version 3.13, but it is still experimental.</p>
+<figure class="schema"><img src="../assets/introduction/axe1-python-et-java-en.svg" alt="Python and Java" width="680" height="245" loading="lazy"></figure>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>Remember:</b> Python and Java both compile to bytecode. We say "interpreted" for Python because its compilation is hidden and the PVM does almost all the work.</p></div></div>
+<h3>What does the PVM produce?</h3>
+<blockquote>
+<p><strong>The PVM interprets the bytecode, and the CPU executes the PVM.</strong></p>
+</blockquote>
+<p>It <strong>does not translate</strong> the bytecode into machine code. It directly produces <strong>the effect</strong> of each instruction: a calculation, a variable created, a text displayed. For each instruction, it already contains a piece of C code compiled to machine code. Simplified:</p>
+<div class="code"><span class="lang-tag">C</span><pre><code><span class="k">while</span> (<span class="n">1</span>)
+{
+    instruction = <span class="f">read_the_next_one</span>();
+    <span class="k">if</span> (instruction == LOAD_NAME)
+        <span class="f">push_on_the_stack</span>();
+    <span class="k">else</span> <span class="k">if</span> (instruction == BINARY_OP)
+        <span class="f">do_the_calculation</span>();
+    <span class="k">else</span> <span class="k">if</span> (instruction == STORE_NAME)
+        <span class="f">store_in_the_variable</span>();
+}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What it receives</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compiler</strong></td>
+<td>code</td>
+<td><strong>another code</strong> (bytecode or machine code)</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong> (PVM)</td>
+<td>code</td>
+<td><strong>the result</strong> of this code</td>
+</tr>
+</tbody>
+</table>
+<h3>How does the CPU read the bytecode while it executes the PVM?</h3>
+<p>Everything is in RAM, and for the CPU, the bytecode is not a program: it is just <strong>data to read</strong>. Reading the bytecode <strong>is part</strong> of executing the PVM.</p>
+<div class="code"><span class="lang-tag">C</span><pre><code>instruction = *ptr;   <span class="m">// the PVM reads one bytecode instruction</span>
+ptr++;                <span class="m">// it moves on to the next one</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe1-cpu-et-ram-en.svg" alt="The CPU and the RAM" width="680" height="365" loading="lazy"></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Where?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The code of the PVM</td>
+<td>in RAM, loaded from the disk when I type <code>python3</code></td>
+</tr>
+<tr>
+<td>The bytecode</td>
+<td>in RAM</td>
+</tr>
+<tr>
+<td>My values (<code>a</code>, <code>b</code>, <code>x</code>)</td>
+<td>in RAM</td>
+</tr>
+<tr>
+<td>The CPU</td>
+<td>separate: it fetches the instructions of the PVM from RAM, then executes them</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The full sentence:</strong> the PVM is a program loaded in RAM, the CPU executes it, and that is how the bytecode is interpreted.</p>
+<h3>Summary of topic 1</h3>
+<figure class="schema"><img src="../assets/introduction/axe1-schema-general-en.svg" alt="Overall diagram" width="680" height="530" loading="lazy"></figure></div>
+</section>
+<section class="axe" id="axis-2" style="--c:#15803d">
+<div class="axe-head"><span class="num" aria-hidden="true">2</span><div><span class="lbl">Topic 2</span><h2>Variables and memory</h2></div><span class="deco" aria-hidden="true">🏷️</span></div>
+<div class="article"><p><strong>In C</strong>, a variable is a <strong>box</strong>: <code>int x = 5;</code> reserves a place in memory, and the 5 is stored inside.</p>
+<p><strong>In Python</strong>, a variable is a <strong>label</strong>: the 5 is an <strong>object</strong> in memory, and <code>x</code> is just a name attached to this object. This link is called a <strong>reference</strong>.</p>
+<p>Each object contains its <strong>type</strong> (<code>int</code>), its <strong>value</strong> (<code>5</code>) and its <strong>reference count</strong> (how many references point to it).</p>
+<figure class="schema"><img src="../assets/introduction/axe2-boite-ou-etiquette-en.svg" alt="Box or label" width="680" height="480" loading="lazy"></figure>
+<h3>Name, object, reference</h3>
+<p><code>x</code> does not create the object: <code>x</code> is only a name. When I write <code>x = 5</code>, Python starts with the <strong>right</strong> side of the <code>=</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Its role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code></td>
+<td>gives the <strong>object</strong></td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>is the <strong>name</strong></td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>creates the <strong>link</strong> between the two</td>
+</tr>
+</tbody>
+</table>
+<p>The object does not need a name: in <code>print(5)</code>, the object 5 exists without any variable. And an object can have several names: with <code>y = x</code>, there is no new object, just a second name.</p>
+<p>It is like a cat 🐱: the cat exists even without a name. I can call it "Mimi", and my sister "Minou". There are two names, but <strong>only one cat</strong>.</p>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>Remember:</b> <code>5</code> is an object, <code>x</code> is a name, and <code>x</code> is linked to the object by a reference.</p></div></div>
+<h3>Reminder: references in C++ and in Python</h3>
+<p>It is the same word, but not quite the same thing. In C++, a reference is a second name for the same <strong>variable</strong>. In Python, it is the link between a <strong>name</strong> and an <strong>object</strong>.</p>
+<div class="code"><span class="lang-tag">C++</span><pre><code><span class="k">int</span> x = <span class="n">5</span>;
+<span class="k">int</span> &amp;y = x;   <span class="m">// y is another name for x</span>
+y = <span class="n">9</span>;        <span class="m">// x is 9 too!</span>
+</code></pre></div>
+<div class="code"><span class="lang-tag">Python</span><pre><code>x = <span class="n">5</span>
+y = x         <span class="m"># y points to the same object as x</span>
+y = <span class="n">9</span>         <span class="m"># y points to another object, x is still 5</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe2-reference-cpp-python-en.svg" alt="References in C++ and in Python" width="680" height="345" loading="lazy"></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>C pointer</th>
+<th>C++ reference</th>
+<th>Python reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is it?</td>
+<td>a variable that contains an address</td>
+<td>another name for a variable</td>
+<td>a link from a name to an object</td>
+</tr>
+<tr>
+<td>Can change target?</td>
+<td>yes</td>
+<td>no</td>
+<td>yes, with <code>=</code></td>
+</tr>
+<tr>
+<td>Symbols to write</td>
+<td><code>*</code> and <code>&amp;</code></td>
+<td><code>&amp;</code> in the declaration</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Address arithmetic, like <code>p + 1</code>?</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>Remember:</b> a Python reference is closer to a <strong>C pointer</strong> than to a C++ reference, but without <code>*</code>, without <code>&amp;</code> and without address arithmetic.</p></div></div>
+<h3>The list trap</h3>
+<div class="code"><span class="lang-tag">Python</span><pre><code>a = [<span class="n">1</span>, <span class="n">2</span>]
+b = a
+b.<span class="f">append</span>(<span class="n">3</span>)
+<span class="f">print</span>(a)      <span class="m"># [1, 2, 3]</span>
+</code></pre></div>
+<p>I only touched <code>b</code>, but <code>a</code> changed too, because <code>b = a</code> does not copy the list: it is <strong>one object with two names</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>I write</th>
+<th>What it does</th>
+<th>Does <code>a</code> change?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b.append(3)</code></td>
+<td><strong>modifies the shared object</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>b = [9]</code></td>
+<td><strong>moves the name</strong> <code>b</code> to another object</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Case 1: <code>b.append(3)</code></strong></p>
+<figure class="schema"><img src="../assets/introduction/axe2-liste-append-en.svg" alt="append modifies the object" width="680" height="300" loading="lazy"></figure>
+<p><strong>Case 2: <code>b = [9]</code></strong> (we start again from the beginning)</p>
+<ol>
+<li>The brackets <code>[9]</code> <strong>create a new list</strong> in RAM.</li>
+<li>The <code>=</code> <strong>detaches</strong> <code>b</code> from the old list and <strong>attaches it</strong> to the new one.</li>
+</ol>
+<figure class="schema"><img src="../assets/introduction/axe2-liste-nouveau-nom-en.svg" alt="b = [9] moves the name" width="680" height="440" loading="lazy"></figure>
+<p><strong>A simple picture:</strong> my sister and I (<code>a</code> and <code>b</code>) live in the same house 🏠.</p>
+<ul>
+<li><code>b.append(3)</code>: my sister adds a chair. I see it too, because it is <strong>the same house</strong>.</li>
+<li><code>b = [9]</code>: my sister <strong>moves out</strong>. My own house has not changed.</li>
+</ul>
+<p><strong>To get a real copy:</strong> <code>b = a.copy()</code> creates a second object. If I then do <code>b.append(3)</code>, <code>a</code> stays <code>[1, 2]</code>.</p>
+<h3><code>==</code> or <code>is</code>?</h3>
+<table>
+<thead>
+<tr>
+<th>I write</th>
+<th>The question</th>
+<th>With the houses 🏠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a == b</code></td>
+<td>Is it the same <strong>value</strong>?</td>
+<td>Do the two houses look the same?</td>
+</tr>
+<tr>
+<td><code>a is b</code></td>
+<td>Is it the same <strong>object</strong>?</td>
+<td>Is it the same address?</td>
+</tr>
+</tbody>
+</table>
+<div class="code"><span class="lang-tag">Python</span><pre><code>a = [<span class="n">1</span>, <span class="n">2</span>]
+b = a            <span class="m"># same object</span>
+c = [<span class="n">1</span>, <span class="n">2</span>]       <span class="m"># new object, same content</span>
+
+a == b           <span class="m"># True</span>
+a <span class="k">is</span> b           <span class="m"># True</span>
+a == c           <span class="m"># True   same content</span>
+a <span class="k">is</span> c           <span class="m"># False  two different objects</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe2-egal-ou-is-en.svg" alt="== or is" width="680" height="245" loading="lazy"></figure>
+<p><strong>Seeing the identity of an object: <code>id()</code>.</strong> <code>id(a)</code> and <code>id(b)</code> give the same number, <code>id(c)</code> another one. In CPython, <code>id()</code> gives the address of the object in RAM, a bit like <code>printf("%p", ptr)</code> in C.</p>
+<p><strong>Which one should I use?</strong> Almost always <code>==</code>, to compare values. <code>is</code> mostly for <code>None</code>: <code>if x is None:</code>.</p>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Trap:</b> <code>a is b</code> can give <code>True</code> for two small numbers created separately. CPython keeps the integers from -5 to 256 ready and reuses them. So never use <code>is</code> to compare numbers or texts.</p></div></div>
+<h3>Who frees the memory?</h3>
+<p>In C, I write <code>free(ptr)</code>. In Python, I write nothing, because each object has a <strong>reference count</strong>: how many references point to it.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>a = [<span class="n">1</span>, <span class="n">2</span>]    <span class="m"># count = 1</span>
+b = a         <span class="m"># count = 2</span>
+<span class="k">del</span> a         <span class="m"># count = 1</span>
+<span class="k">del</span> b         <span class="m"># count = 0  → memory freed</span>
+</code></pre></div>
+<p><strong>When the count reaches 0, nobody uses the object any more, so CPython frees it.</strong> With the house 🏠: as long as someone lives there, we keep it. When the last person leaves, we demolish it.</p>
+<figure class="schema"><img src="../assets/introduction/axe2-compteur-en.svg" alt="The reference count" width="680" height="375" loading="lazy"></figure>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Trap:</b> <code>del a</code> is <strong>not</strong> a <code>free</code>. It only removes the name <code>a</code>. If <code>b</code> still points to the object, the object stays.</p></div></div>
+<p><strong>The garbage collector (GC)</strong> handles a special case: two objects that point to each other. Their count never goes down to 0, even if nobody uses them any more. The GC finds them and frees them.</p></div>
+</section>
+<section class="axe" id="axis-3" style="--c:#7c3aed">
+<div class="axe-head"><span class="num" aria-hidden="true">3</span><div><span class="lbl">Topic 3</span><h2>Everything is an object</h2></div><span class="deco" aria-hidden="true">📦</span></div>
+<div class="article"><p><strong>In C</strong>, an <code>int</code> is just a value: it cannot do anything by itself. <strong>In Python, every value is an object</strong>: a number, a text, a list, and even a function. An object contains:</p>
+<ul>
+<li><strong>data</strong>: its value</li>
+<li><strong>methods</strong>: functions attached to it, that it knows how to do</li>
+</ul>
+<p>I call a method with a <strong>dot</strong>, like <code>s.size()</code> on a <code>std::string</code> in C++:</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="s">"tomato"</span>.<span class="f">upper</span>()        <span class="m"># "TOMATO"</span>
+<span class="s">"tomato"</span>.<span class="f">capitalize</span>()   <span class="m"># "Tomato"</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe3-tout-est-objet-en.svg" alt="Everything is an object" width="680" height="260" loading="lazy"></figure>
+<p><strong>Asking for the type of an object:</strong></p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="f">type</span>(<span class="n">5</span>)          <span class="m"># &lt;class 'int'&gt;</span>
+<span class="f">type</span>(<span class="s">"tomato"</span>)   <span class="m"># &lt;class 'str'&gt;</span>
+<span class="f">type</span>(print)      <span class="m"># &lt;class 'builtin_function_or_method'&gt;</span>
+</code></pre></div>
+<p>Even <code>print</code> is an object, so I can give it another name:</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>show = print
+<span class="f">show</span>(<span class="s">"Hello"</span>)   <span class="m"># Hello</span>
+</code></pre></div>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Trap 1:</b> each type has its own methods. <code>(5).capitalize()</code> gives an <code>AttributeError</code>.</p></div></div>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Trap 2:</b> a text method <strong>does not change</strong> the text. It <strong>returns a new one</strong>:</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>s = <span class="s">"tomato"</span>
+s.<span class="f">capitalize</span>()
+<span class="f">print</span>(s)             <span class="m"># tomato   nothing changed!</span>
+
+s = s.<span class="f">capitalize</span>()
+<span class="f">print</span>(s)             <span class="m"># Tomato</span>
+</code></pre></div></div></div>
+<h3>What happens to the old text in memory?</h3>
+<p>At the moment of <code>s.capitalize()</code>, there are <strong>two objects</strong>: <code>"tomato"</code> and <code>"Tomato"</code>. After that, it all depends on who still has a reference.</p>
+<ul>
+<li><code>s.capitalize()</code> alone: <code>"Tomato"</code> has no name, it is freed right away.</li>
+<li><code>s = s.capitalize()</code>: <code>s</code> moves to <code>"Tomato"</code>. The old text is freed if nothing points to it any more.</li>
+<li>With <code>t = s</code> before: both objects stay, because each one has a name.</li>
+</ul>
+<p><em>Detail: a text written directly in my code can stay in memory longer, because the bytecode also keeps a reference to it.</em></p></div>
+</section>
+<section class="axe" id="axis-4" style="--c:#c2410c">
+<div class="axe-head"><span class="num" aria-hidden="true">4</span><div><span class="lbl">Topic 4</span><h2>Mutable or immutable?</h2></div><span class="deco" aria-hidden="true">🪨</span></div>
+<div class="article"><ul>
+<li><strong>Mutable</strong>: it changes <strong>inside the same object</strong>.</li>
+<li><strong>Immutable</strong>: it creates <strong>another object</strong>.</li>
+</ul>
+<p>The picture: a list is a <strong>whiteboard</strong>, I write and erase on it. A text is <strong>carved in stone</strong>: to change it, I take another stone.</p>
+<table>
+<thead>
+<tr>
+<th>Immutable 🪨</th>
+<th>Mutable 📝</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>float</code>, <code>bool</code></td>
+<td><code>list</code></td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>dict</code></td>
+</tr>
+<tr>
+<td><code>tuple</code></td>
+<td><code>set</code></td>
+</tr>
+</tbody>
+</table>
+<div class="code"><span class="lang-tag">Python</span><pre><code>l = [<span class="n">1</span>, <span class="n">2</span>]
+l[<span class="n">0</span>] = <span class="n">9</span>          <span class="m"># OK: [9, 2]</span>
+
+s = <span class="s">"tomato"</span>
+s[<span class="n">0</span>] = <span class="s">"T"</span>        <span class="m"># TypeError: 'str' object does not support item assignment</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe4-mutable-immuable-en.svg" alt="Mutable or immutable" width="680" height="350" loading="lazy"></figure>
+<div class="call warn"><span class="em" aria-hidden="true">👀</span><div><p><b>Careful:</b> <code>x = x + 1</code> works with an <code>int</code>, even though it is immutable. The object <code>5</code> is not modified: it is the <strong>name</strong> <code>x</code> that moves to <code>6</code>.</p></div></div>
+<h3>Why does Python do this?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>str</code></td>
+<td>immutable</td>
+<td><strong>safety</strong>: I can share without danger</td>
+</tr>
+<tr>
+<td><code>list</code>, <code>dict</code></td>
+<td>mutable</td>
+<td><strong>speed</strong>: I add without copying everything again</td>
+</tr>
+</tbody>
+</table>
+<h3>And in C?</h3>
+<p><strong>C copies the value, Python shares the object.</strong> With a pointer, C shares too, and the danger appears:</p>
+<div class="code"><span class="lang-tag">C</span><pre><code><span class="k">int</span> x = <span class="n">5</span>;
+<span class="k">int</span> y = x;            <span class="m">// copy: y will stay at 5</span>
+<span class="k">int</span> *p = &amp;x;          <span class="m">// sharing</span>
+x = x + <span class="n">1</span>;
+<span class="f">printf</span>(<span class="s">"%d\n"</span>, *p);   <span class="m">// 6</span>
+</code></pre></div>
+<p>C avoids the problem by <strong>copying</strong>, and Python avoids it with <strong>immutable</strong> objects.</p>
+<h3>Python variables behave like pointers</h3>
+<p>In CPython, each variable really is a pointer to an object (<code>PyObject *</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>The equivalent in C, simplified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x = 5</code></td>
+<td><code>x = address of the object 5</code></td>
+</tr>
+<tr>
+<td><code>y = x</code></td>
+<td><code>y = x;</code>: I copy <strong>the address</strong>, not the object</td>
+</tr>
+<tr>
+<td><code>x = x + 1</code></td>
+<td><code>x = new_object(*x + 1);</code></td>
+</tr>
+<tr>
+<td><code>l.append(3)</code></td>
+<td>I modify what is <strong>at the end</strong> of the pointer</td>
+</tr>
+<tr>
+<td><code>a is b</code></td>
+<td><code>a == b</code>: same address?</td>
+</tr>
+<tr>
+<td><code>a == b</code></td>
+<td><code>*a == *b</code>: same content?</td>
+</tr>
+</tbody>
+</table>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>Remember:</b> in Python, all variables behave like pointers, but Python manages them for me: no <code>*</code>, no <code>&amp;</code>, no <code>malloc</code> and no <code>free</code>.</p></div></div></div>
+</section>
+<section class="axe" id="axis-5" style="--c:#0f766e">
+<div class="axe-head"><span class="num" aria-hidden="true">5</span><div><span class="lbl">Topic 5</span><h2>Dynamic but strong typing</h2></div><span class="deco" aria-hidden="true">🎯</span></div>
+<div class="article"><p><strong>1. Dynamic: the name has no type.</strong> It is the <strong>object</strong> that has a type, and <code>x</code> can go to another object.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>x = <span class="n">5</span>
+x = <span class="s">"tomato"</span>     <span class="m"># allowed</span>
+</code></pre></div>
+<p><strong>2. Strong: Python does not mix types behind my back.</strong> It does not guess whether I want <code>8</code> or <code>"53"</code>: it is up to me to choose.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="n">5</span> + <span class="s">"3"</span>          <span class="m"># TypeError</span>
+<span class="n">5</span> + <span class="f">int</span>(<span class="s">"3"</span>)     <span class="m"># 8</span>
+<span class="f">str</span>(<span class="n">5</span>) + <span class="s">"3"</span>     <span class="m"># "53"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who has the type?</td>
+<td>the object</td>
+<td>the variable</td>
+</tr>
+<tr>
+<td>When is it checked?</td>
+<td>at <strong>run time</strong>: dynamic</td>
+<td>at <strong>compile time</strong>: static</td>
+</tr>
+<tr>
+<td>Mixing <code>5 + "3"</code></td>
+<td>error: <strong>strong</strong></td>
+<td>compiles, but gives an address calculation: <strong>weaker</strong></td>
+</tr>
+</tbody>
+</table>
+<figure class="schema"><img src="../assets/introduction/axe5-input-et-int-en.svg" alt="input and int" width="680" height="255" loading="lazy"></figure>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>The trap:</b> <code>input()</code> <strong>always gives text</strong>, even if I type a number. <code>"5" + "3"</code> does not give an error, but <code>"53"</code>: the result is wrong and Python does not warn me. In the same way, if I type <code>4</code>, <code>input() * 2</code> gives <code>44</code>, and <code>int(input()) * 2</code> gives <code>8</code>.</p></div></div></div>
+</section>
+<section class="axe" id="axis-6" style="--c:#be123c">
+<div class="axe-head"><span class="num" aria-hidden="true">6</span><div><span class="lbl">Topic 6</span><h2>How does a function receive its arguments?</h2></div><span class="deco" aria-hidden="true">📨</span></div>
+<div class="article"><p>In C, there is the <strong>copy</strong> (<code>int n</code>) or the <strong>pointer</strong> (<code>int *n</code>). In Python, there is <strong>only one</strong> way: the function receives a <strong>reference</strong>. Its parameter is just <strong>a new name</strong> on the same object. Calling <code>f(x)</code> with <code>def f(n):</code> is like writing <code>n = x</code>.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">plus_one</span>(n):
+    n = n + <span class="n">1</span>        <span class="m"># n moves to another object</span>
+
+x = <span class="n">5</span>
+<span class="f">plus_one</span>(x)
+<span class="f">print</span>(x)             <span class="m"># 5   x did not move</span>
+</code></pre></div>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">add</span>(l):
+    l.<span class="f">append</span>(<span class="n">3</span>)      <span class="m"># modifies the shared object</span>
+
+a = [<span class="n">1</span>, <span class="n">2</span>]
+<span class="f">add</span>(a)
+<span class="f">print</span>(a)             <span class="m"># [1, 2, 3]   a sees the change</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe6-arguments-en.svg" alt="The arguments of a function" width="680" height="470" loading="lazy"></figure>
+<p><strong>The equivalent in C:</strong> the function receives a <strong>copy of the pointer</strong>. <code>n = ...</code> only changes my copy. <code>l.append(3)</code> modifies what is at the end of the pointer.</p>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Trap:</b> inside a function, <code>l = [9]</code> does not change the list outside, because only the name <code>l</code> moves.</p></div></div>
+<p><strong>Getting a new value out:</strong> with <code>return</code>. Without <code>return</code>, a Python function returns <code>None</code>.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">plus_one</span>(n):
+    <span class="k">return</span> n + <span class="n">1</span>
+
+x = <span class="n">5</span>
+x = <span class="f">plus_one</span>(x)      <span class="m"># x is 6</span>
+</code></pre></div></div>
+</section>
+<section class="axe" id="axis-7" style="--c:#4f46e5">
+<div class="axe-head"><span class="num" aria-hidden="true">7</span><div><span class="lbl">Topic 7</span><h2>The call stack and recursion</h2></div><span class="deco" aria-hidden="true">📚</span></div>
+<div class="article"><p><strong>The call stack.</strong> Each time I call a function, Python creates a <strong>frame</strong> for it: a small space with its own variables. The frames stack up like plates. When a function ends, its frame is removed. It is the same idea as the <em>stack</em> in C.</p>
+<p><strong>Recursion</strong> is a function that <strong>calls itself</strong>. It needs a <strong>base case</strong> and a <strong>smaller</strong> call, which gets closer to the end.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">countdown</span>(n):
+    <span class="k">if</span> n == <span class="n">0</span>:           <span class="m"># base case</span>
+        <span class="f">print</span>(<span class="s">"End"</span>)
+        <span class="k">return</span>
+    <span class="f">print</span>(n)
+    <span class="f">countdown</span>(n - <span class="n">1</span>)     <span class="m"># smaller call</span>
+
+<span class="f">countdown</span>(<span class="n">3</span>)             <span class="m"># 3, 2, 1, End</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe7-pile-appels-en.svg" alt="The call stack" width="680" height="310" loading="lazy"></figure>
+<p><strong>The order of the <code>print</code> matters:</strong> before the call, it runs on the way up (3, 2, 1). After the call, it runs on the way back down (1, 2, 3).</p>
+<p><strong>Without a base case</strong>, the frames stack up endlessly. In C, it often ends in a <em>stack overflow</em>. Python stops at around <strong>1000 calls</strong> by default: <code>RecursionError: maximum recursion depth exceeded</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Loop</th>
+<th>Recursion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory</td>
+<td>a single frame</td>
+<td>one frame per call</td>
+</tr>
+<tr>
+<td>Limit</td>
+<td>none</td>
+<td>around 1000 calls by default</td>
+</tr>
+<tr>
+<td>Useful for</td>
+<td>simply repeating</td>
+<td>problems that contain the same problem in a smaller size, like folders inside folders</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="axe" id="axis-8" style="--c:#b45309">
+<div class="axe-head"><span class="num" aria-hidden="true">8</span><div><span class="lbl">Topic 8</span><h2>Did you know?</h2></div><span class="deco" aria-hidden="true">💡</span></div>
+<div class="article"><h3>Why does an <code>int</code> never overflow?</h3>
+<p>In C, an <code>int</code> has a fixed size, usually 4 bytes. So the maximum is 2,147,483,647, and beyond that, it <em>overflows</em>. In Python, the <code>int</code> object <strong>grows</strong> when the number grows: <code>2147483647 + 1</code> gives <code>2147483648</code>, with no problem.</p>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Size of the object (Python 3.13, 64-bit)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code></td>
+<td>28 bytes</td>
+</tr>
+<tr>
+<td><code>2 ** 100</code></td>
+<td>40 bytes</td>
+</tr>
+<tr>
+<td><code>2 ** 1000</code></td>
+<td>160 bytes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The price to pay:</strong> even the small <code>5</code> takes 28 bytes, against 4 in C, because the object also contains its type and its reference count.</p>
+<h3>Why is Python slower than C?</h3>
+<figure class="schema"><img src="../assets/introduction/axe8-python-plus-lent-en.svg" alt="Python does more steps" width="680" height="255" loading="lazy"></figure>
+<p><strong>So why use it for AI and computing?</strong> Because Python acts as the <strong>conductor</strong> 🎼: I write a few simple lines, and the heavy computing is done by libraries like NumPy or PyTorch, written mostly in C and C++.</p>
+<p>Example, to add up 10 million numbers (times measured on one machine, they change from one computer to another):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Measured time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>my own <code>for</code> loop</td>
+<td>0.46 s</td>
+</tr>
+<tr>
+<td><code>sum(range(n))</code>, which is written in C</td>
+<td>0.17 s</td>
+</tr>
+</tbody>
+</table>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>Remember:</b> Python saves me time when <strong>I write</strong> the code, and C when it <strong>runs</strong>.</p></div></div></div>
+</section>
+</div></div>
+
+<!-- ===================== FRANÇAIS ===================== -->
+<nav class="axes" data-l="fr" aria-label="Sommaire"><a class="axe-card" href="#axe-1" style="--c:#2563eb"><span class="num" aria-hidden="true">1</span><span>Compilé ou interprété ?</span></a><a class="axe-card" href="#axe-2" style="--c:#15803d"><span class="num" aria-hidden="true">2</span><span>Les variables et la mémoire</span></a><a class="axe-card" href="#axe-3" style="--c:#7c3aed"><span class="num" aria-hidden="true">3</span><span>Tout est objet</span></a><a class="axe-card" href="#axe-4" style="--c:#c2410c"><span class="num" aria-hidden="true">4</span><span>Mutable ou immuable ?</span></a><a class="axe-card" href="#axe-5" style="--c:#0f766e"><span class="num" aria-hidden="true">5</span><span>Un typage dynamique, mais fort</span></a><a class="axe-card" href="#axe-6" style="--c:#be123c"><span class="num" aria-hidden="true">6</span><span>Comment une fonction reçoit ses arguments ?</span></a><a class="axe-card" href="#axe-7" style="--c:#4f46e5"><span class="num" aria-hidden="true">7</span><span>La pile d'appels et la récursivité</span></a><a class="axe-card" href="#axe-8" style="--c:#b45309"><span class="num" aria-hidden="true">8</span><span>Le savais-tu ?</span></a></nav>
+<div class="layout intro" data-l="fr"><nav class="toc"><b>Sur cette page</b><a href="#axe-1" style="--c:#2563eb">1. Compilé ou interprété ?</a><a href="#axe-2" style="--c:#15803d">2. Les variables et la mémoire</a><a href="#axe-3" style="--c:#7c3aed">3. Tout est objet</a><a href="#axe-4" style="--c:#c2410c">4. Mutable ou immuable ?</a><a href="#axe-5" style="--c:#0f766e">5. Un typage dynamique, mais fort</a><a href="#axe-6" style="--c:#be123c">6. Comment une fonction reçoit ses arguments ?</a><a href="#axe-7" style="--c:#4f46e5">7. La pile d'appels et la récursivité</a><a href="#axe-8" style="--c:#b45309">8. Le savais-tu ?</a></nav><div class="axes-body">
+<section class="axe" id="axe-1" style="--c:#2563eb">
+<div class="axe-head"><span class="num" aria-hidden="true">1</span><div><span class="lbl">Axe 1</span><h2>Python est-il compilé ou interprété ?</h2></div><span class="deco" aria-hidden="true">⚙️</span></div>
+<div class="article"><figure class="schema"><img src="../assets/introduction/axe1-trajet-du-code.svg" alt="Le trajet de mon code" width="680" height="170" loading="lazy"></figure>
+<h3>Le bytecode, c'est quoi ?</h3>
+<p>C'est une <strong>liste de petites instructions simples</strong> que Python fabrique à partir de mon code. Par exemple, <code>x = a + b</code> devient :</p>
+<div class="code"><span class="lang-tag">Bytecode</span><pre><code><span class="k">LOAD_NAME</span>   a    prends la valeur de a
+<span class="k">LOAD_NAME</span>   b    prends la valeur de b
+<span class="k">BINARY_OP</span>   +    additionne les deux
+<span class="k">STORE_NAME</span>  x    range le résultat dans x
+</code></pre></div>
+<p>Mon processeur ne comprend pas ces instructions. Elles sont faites pour la PVM.</p>
+<h3>La PVM, c'est quoi ?</h3>
+<p><em>Python Virtual Machine</em> : c'est le <strong>programme qui lit le bytecode et fait ce qui est écrit</strong>. Elle est dans <code>python3</code>, donc je n'ai rien à installer en plus. Elle répète toujours la même boucle :</p>
+<ol>
+<li>Je lis une instruction.</li>
+<li>Je l'exécute.</li>
+<li>Je passe à la suivante.</li>
+</ol>
+<p>On dit « virtuelle » parce qu'elle joue le rôle d'un processeur, mais c'est un logiciel.</p>
+<p><strong>En une phrase :</strong> le bytecode est la liste des choses à faire, et la PVM est celle qui les fait.</p>
+<p>Voici la PVM au travail, avec <code>a = 2</code> et <code>b = 3</code>. Elle pose ses valeurs sur une <strong>pile</strong>, comme une pile d'assiettes.</p>
+<figure class="schema"><img src="../assets/introduction/axe1-pvm-pile.svg" alt="La PVM exécute x = a + b" width="680" height="205" loading="lazy"></figure>
+<h3><code>__pycache__</code>, c'est quoi ?</h3>
+<p><strong>L'idée : ne pas refaire le même travail.</strong> Imagine que je traduis un texte. La première fois, je traduis et <strong>je garde ma traduction dans un tiroir</strong>. La fois suivante, si le texte n'a pas changé, je reprends la traduction du tiroir.</p>
+<ul>
+<li>Le texte, c'est mon fichier <code>.py</code>.</li>
+<li>La traduction, c'est le bytecode.</li>
+<li>Le tiroir, c'est le dossier <code>__pycache__</code>.</li>
+</ul>
+<p><em>Cache</em> veut dire : « je garde ça ici pour aller plus vite la prochaine fois ».</p>
+<figure class="schema"><img src="../assets/introduction/axe1-pycache.svg" alt="Ce qui se passe à chaque lancement" width="680" height="335" loading="lazy"></figure>
+<p><strong>Python saute la compilation, pas l'interprétation :</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Compilation (<code>.py</code> → bytecode)</th>
+<th>Interprétation (la PVM exécute)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1er lancement</td>
+<td>✅ oui</td>
+<td>✅ oui</td>
+</tr>
+<tr>
+<td>2e lancement, fichier importé non modifié</td>
+<td>❌ sautée</td>
+<td>✅ oui</td>
+</tr>
+<tr>
+<td>Après une modification</td>
+<td>✅ oui</td>
+<td>✅ oui</td>
+</tr>
+</tbody>
+</table>
+<p><code>__pycache__</code> garde le <strong>bytecode</strong>, pas le résultat du programme. C'est comme une recette déjà traduite : je n'ai plus besoin de la traduire, mais je dois quand même <strong>cuisiner</strong> à chaque fois.</p>
+<ul>
+<li>Seul le <strong>démarrage</strong> est plus rapide. Le programme lui-même ne va pas plus vite.</li>
+<li>Seuls les fichiers <strong>importés</strong> y sont gardés, pas celui que je lance moi-même.</li>
+<li>C'est Python qui fabrique ce dossier. Je peux le supprimer, il reviendra. Je ne le rends donc pas dans mon dépôt Git.</li>
+</ul>
+<h3>La PVM est un programme écrit en C</h3>
+<p>Dans CPython, la version habituelle de Python, la PVM est écrite en C, puis compilée en code machine. Le processeur exécute donc <strong>la PVM</strong>, et la PVM exécute <strong>mon bytecode</strong>.</p>
+<h3>CPython, c'est quoi ?</h3>
+<p>Ce n'est pas un nouveau langage : <strong>CPython est le programme <code>python3</code></strong> que j'utilise déjà. C'est la version officielle de Python, et elle est <strong>écrite en C</strong>. Elle contient le compilateur en bytecode et la PVM.</p>
+<ul>
+<li><strong>Python</strong> est le <strong>langage</strong> : les règles.</li>
+<li><strong>CPython</strong> est un <strong>programme</strong> qui comprend ces règles, comme <code>gcc</code> pour le C.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Langage</th>
+<th>Programmes qui le comprennent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td><code>gcc</code>, <code>clang</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><strong>CPython</strong>, PyPy, MicroPython</td>
+</tr>
+</tbody>
+</table>
+<div class="code"><span class="lang-tag">Terminal</span><pre><code>python3 -c <span class="s">"import platform; print(platform.python_implementation())"</span>   <span class="m"># CPython</span>
+</code></pre></div>
+<p>Ne pas confondre avec <strong>Cython</strong> (sans le P), un autre outil qui sert à produire du code C.</p>
+<h3>Alors pourquoi on dit « interprété » ?</h3>
+<p>Il y a bien une compilation, mais le résultat est exécuté par la PVM, pas directement par le CPU. En plus, cette compilation est cachée : je tape juste <code>python3 code.py</code>.</p>
+<h3>Et pourquoi on dit « les deux » pour Java ?</h3>
+<p>Techniquement, on pourrait le dire aussi pour Python ! La différence vient surtout de ces points :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python (CPython)</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compilation</td>
+<td>automatique, cachée</td>
+<td>étape visible : <code>javac Main.java</code></td>
+</tr>
+<tr>
+<td>Ce que je donne aux autres</td>
+<td>souvent le <code>.py</code></td>
+<td>le bytecode : <code>.class</code> ou <code>.jar</code></td>
+</tr>
+<tr>
+<td>Types vérifiés</td>
+<td>à l'exécution</td>
+<td>surtout à la compilation</td>
+</tr>
+<tr>
+<td>Code machine</td>
+<td>non, en général</td>
+<td>oui, pour le code souvent utilisé, grâce au <strong>JIT</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Le <strong>JIT</strong> (<em>Just In Time</em>) traduit en code machine, pendant l'exécution, les parties qui se répètent souvent. CPython en a un depuis la version 3.13, mais il est encore expérimental.</p>
+<figure class="schema"><img src="../assets/introduction/axe1-python-et-java.svg" alt="Python et Java" width="680" height="245" loading="lazy"></figure>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>À retenir :</b> Python et Java compilent tous les deux en bytecode. On dit « interprété » pour Python parce que sa compilation est cachée et que la PVM fait presque tout le travail.</p></div></div>
+<h3>La PVM donne quoi ?</h3>
+<blockquote>
+<p><strong>La PVM interprète le bytecode, et le CPU exécute la PVM.</strong></p>
+</blockquote>
+<p>Elle <strong>ne traduit pas</strong> le bytecode en code machine. Elle produit directement <strong>l'effet</strong> de chaque instruction : un calcul, une variable créée, un texte affiché. Elle contient déjà, pour chaque instruction, un morceau de code C compilé en code machine. En simplifiant :</p>
+<div class="code"><span class="lang-tag">C</span><pre><code><span class="k">while</span> (<span class="n">1</span>)
+{
+    instruction = <span class="f">lire_la_suivante</span>();
+    <span class="k">if</span> (instruction == LOAD_NAME)
+        <span class="f">poser_sur_la_pile</span>();
+    <span class="k">else</span> <span class="k">if</span> (instruction == BINARY_OP)
+        <span class="f">faire_le_calcul</span>();
+    <span class="k">else</span> <span class="k">if</span> (instruction == STORE_NAME)
+        <span class="f">ranger_dans_la_variable</span>();
+}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Ce qu'il reçoit</th>
+<th>Ce qu'il donne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compilateur</strong></td>
+<td>du code</td>
+<td><strong>un autre code</strong> (bytecode ou code machine)</td>
+</tr>
+<tr>
+<td><strong>Interpréteur</strong> (PVM)</td>
+<td>du code</td>
+<td><strong>le résultat</strong> de ce code</td>
+</tr>
+</tbody>
+</table>
+<h3>Comment le CPU lit-il le bytecode pendant qu'il exécute la PVM ?</h3>
+<p>Tout est dans la RAM, et pour le CPU, le bytecode n'est pas un programme : ce sont juste <strong>des données à lire</strong>. Lire le bytecode <strong>fait partie</strong> de l'exécution de la PVM.</p>
+<div class="code"><span class="lang-tag">C</span><pre><code>instruction = *ptr;   <span class="m">// la PVM lit une instruction du bytecode</span>
+ptr++;                <span class="m">// elle avance vers la suivante</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe1-cpu-et-ram.svg" alt="Le CPU et la RAM" width="680" height="365" loading="lazy"></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Où ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le code de la PVM</td>
+<td>dans la RAM, chargé depuis le disque quand je tape <code>python3</code></td>
+</tr>
+<tr>
+<td>Le bytecode</td>
+<td>dans la RAM</td>
+</tr>
+<tr>
+<td>Mes valeurs (<code>a</code>, <code>b</code>, <code>x</code>)</td>
+<td>dans la RAM</td>
+</tr>
+<tr>
+<td>Le CPU</td>
+<td>à part : il va chercher les instructions de la PVM dans la RAM, puis il les exécute</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La phrase complète :</strong> la PVM est un programme chargé en RAM, le CPU l'exécute, et c'est comme ça que le bytecode est interprété.</p>
+<h3>Résumé de l'axe 1</h3>
+<figure class="schema"><img src="../assets/introduction/axe1-schema-general.svg" alt="Schéma général" width="680" height="530" loading="lazy"></figure></div>
+</section>
+<section class="axe" id="axe-2" style="--c:#15803d">
+<div class="axe-head"><span class="num" aria-hidden="true">2</span><div><span class="lbl">Axe 2</span><h2>Les variables et la mémoire</h2></div><span class="deco" aria-hidden="true">🏷️</span></div>
+<div class="article"><p><strong>En C</strong>, une variable est une <strong>boîte</strong> : <code>int x = 5;</code> réserve une place en mémoire, et le 5 est rangé dedans.</p>
+<p><strong>En Python</strong>, une variable est une <strong>étiquette</strong> : le 5 est un <strong>objet</strong> en mémoire, et <code>x</code> est juste un nom attaché à cet objet. Ce lien s'appelle une <strong>référence</strong>.</p>
+<p>Chaque objet contient son <strong>type</strong> (<code>int</code>), sa <strong>valeur</strong> (<code>5</code>) et son <strong>compteur de références</strong> (combien de références pointent vers lui).</p>
+<figure class="schema"><img src="../assets/introduction/axe2-boite-ou-etiquette.svg" alt="Boîte ou étiquette" width="680" height="480" loading="lazy"></figure>
+<h3>Nom, objet, référence</h3>
+<p><code>x</code> ne crée pas l'objet : <code>x</code> est seulement un nom. Quand j'écris <code>x = 5</code>, Python commence par la <strong>droite</strong> du <code>=</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Son rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code></td>
+<td>donne l'<strong>objet</strong></td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>est le <strong>nom</strong></td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>crée le <strong>lien</strong> entre les deux</td>
+</tr>
+</tbody>
+</table>
+<p>L'objet n'a pas besoin de nom : dans <code>print(5)</code>, l'objet 5 existe sans aucune variable. Et un objet peut avoir plusieurs noms : avec <code>y = x</code>, il n'y a aucun nouvel objet, juste un deuxième nom.</p>
+<p>C'est comme un chat 🐱 : le chat existe même sans nom. Je peux l'appeler « Mimi », et ma sœur « Minou ». Il y a deux noms, mais <strong>un seul chat</strong>.</p>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>À retenir :</b> <code>5</code> est un objet, <code>x</code> est un nom, et <code>x</code> est lié à l'objet par une référence.</p></div></div>
+<h3>Rappel : référence en C++ et en Python</h3>
+<p>C'est le même mot, mais pas tout à fait la même chose. En C++, une référence est un deuxième nom pour la même <strong>variable</strong>. En Python, c'est le lien entre un <strong>nom</strong> et un <strong>objet</strong>.</p>
+<div class="code"><span class="lang-tag">C++</span><pre><code><span class="k">int</span> x = <span class="n">5</span>;
+<span class="k">int</span> &amp;y = x;   <span class="m">// y est un autre nom de x</span>
+y = <span class="n">9</span>;        <span class="m">// x vaut 9 aussi !</span>
+</code></pre></div>
+<div class="code"><span class="lang-tag">Python</span><pre><code>x = <span class="n">5</span>
+y = x         <span class="m"># y pointe vers le même objet que x</span>
+y = <span class="n">9</span>         <span class="m"># y pointe vers un autre objet, x vaut toujours 5</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe2-reference-cpp-python.svg" alt="Référence en C++ et en Python" width="680" height="345" loading="lazy"></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pointeur C</th>
+<th>Référence C++</th>
+<th>Référence Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C'est quoi ?</td>
+<td>une variable qui contient une adresse</td>
+<td>un autre nom d'une variable</td>
+<td>un lien d'un nom vers un objet</td>
+</tr>
+<tr>
+<td>Peut changer de cible ?</td>
+<td>oui</td>
+<td>non</td>
+<td>oui, avec <code>=</code></td>
+</tr>
+<tr>
+<td>Symboles à écrire</td>
+<td><code>*</code> et <code>&amp;</code></td>
+<td><code>&amp;</code> à la déclaration</td>
+<td>rien</td>
+</tr>
+<tr>
+<td>Calcul d'adresse, comme <code>p + 1</code> ?</td>
+<td>oui</td>
+<td>non</td>
+<td>non</td>
+</tr>
+</tbody>
+</table>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>À retenir :</b> une référence Python ressemble plus à un <strong>pointeur C</strong> qu'à une référence C++, mais sans <code>*</code>, sans <code>&amp;</code> et sans calcul d'adresse.</p></div></div>
+<h3>Le piège des listes</h3>
+<div class="code"><span class="lang-tag">Python</span><pre><code>a = [<span class="n">1</span>, <span class="n">2</span>]
+b = a
+b.<span class="f">append</span>(<span class="n">3</span>)
+<span class="f">print</span>(a)      <span class="m"># [1, 2, 3]</span>
+</code></pre></div>
+<p>J'ai touché seulement <code>b</code>, mais <code>a</code> a changé aussi, parce que <code>b = a</code> ne copie pas la liste : c'est <strong>un seul objet avec deux noms</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>J'écris</th>
+<th>Ce que ça fait</th>
+<th><code>a</code> change ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b.append(3)</code></td>
+<td><strong>modifie l'objet</strong> partagé</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>b = [9]</code></td>
+<td><strong>déplace le nom</strong> <code>b</code> vers un autre objet</td>
+<td>non</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cas 1 : <code>b.append(3)</code></strong></p>
+<figure class="schema"><img src="../assets/introduction/axe2-liste-append.svg" alt="append modifie l'objet" width="680" height="300" loading="lazy"></figure>
+<p><strong>Cas 2 : <code>b = [9]</code></strong> (on repart du début)</p>
+<ol>
+<li>Les crochets <code>[9]</code> <strong>créent une nouvelle liste</strong> dans la RAM.</li>
+<li>Le <code>=</code> <strong>détache</strong> <code>b</code> de l'ancienne liste et <strong>l'attache</strong> à la nouvelle.</li>
+</ol>
+<figure class="schema"><img src="../assets/introduction/axe2-liste-nouveau-nom.svg" alt="b = [9] déplace le nom" width="680" height="440" loading="lazy"></figure>
+<p><strong>Une image simple :</strong> ma sœur et moi (<code>a</code> et <code>b</code>), on habite la même maison 🏠.</p>
+<ul>
+<li><code>b.append(3)</code> : ma sœur ajoute une chaise. Je la vois aussi, car c'est <strong>la même maison</strong>.</li>
+<li><code>b = [9]</code> : ma sœur <strong>déménage</strong>. Ma maison à moi n'a pas changé.</li>
+</ul>
+<p><strong>Pour avoir une vraie copie :</strong> <code>b = a.copy()</code> crée un deuxième objet. Si je fais ensuite <code>b.append(3)</code>, <code>a</code> reste <code>[1, 2]</code>.</p>
+<h3><code>==</code> ou <code>is</code> ?</h3>
+<table>
+<thead>
+<tr>
+<th>J'écris</th>
+<th>La question</th>
+<th>Avec les maisons 🏠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a == b</code></td>
+<td>Est-ce la même <strong>valeur</strong> ?</td>
+<td>Les deux maisons se ressemblent ?</td>
+</tr>
+<tr>
+<td><code>a is b</code></td>
+<td>Est-ce le même <strong>objet</strong> ?</td>
+<td>C'est la même adresse ?</td>
+</tr>
+</tbody>
+</table>
+<div class="code"><span class="lang-tag">Python</span><pre><code>a = [<span class="n">1</span>, <span class="n">2</span>]
+b = a            <span class="m"># même objet</span>
+c = [<span class="n">1</span>, <span class="n">2</span>]       <span class="m"># nouvel objet, même contenu</span>
+
+a == b           <span class="m"># True</span>
+a <span class="k">is</span> b           <span class="m"># True</span>
+a == c           <span class="m"># True   même contenu</span>
+a <span class="k">is</span> c           <span class="m"># False  deux objets différents</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe2-egal-ou-is.svg" alt="== ou is" width="680" height="245" loading="lazy"></figure>
+<p><strong>Voir l'identité d'un objet : <code>id()</code>.</strong> <code>id(a)</code> et <code>id(b)</code> donnent le même nombre, <code>id(c)</code> un autre. Dans CPython, <code>id()</code> donne l'adresse de l'objet dans la RAM, un peu comme <code>printf("%p", ptr)</code> en C.</p>
+<p><strong>Lequel utiliser ?</strong> Presque toujours <code>==</code>, pour comparer des valeurs. <code>is</code> surtout pour <code>None</code> : <code>if x is None:</code>.</p>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Piège :</b> <code>a is b</code> peut donner <code>True</code> pour deux petits nombres créés séparément. CPython garde les entiers de -5 à 256 déjà prêts et les réutilise. Donc jamais de <code>is</code> pour comparer des nombres ou des textes.</p></div></div>
+<h3>Qui libère la mémoire ?</h3>
+<p>En C, j'écris <code>free(ptr)</code>. En Python, je n'écris rien, car chaque objet a un <strong>compteur de références</strong> : combien de références pointent vers lui.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>a = [<span class="n">1</span>, <span class="n">2</span>]    <span class="m"># compteur = 1</span>
+b = a         <span class="m"># compteur = 2</span>
+<span class="k">del</span> a         <span class="m"># compteur = 1</span>
+<span class="k">del</span> b         <span class="m"># compteur = 0  → mémoire libérée</span>
+</code></pre></div>
+<p><strong>Quand le compteur arrive à 0, plus personne n'utilise l'objet, donc CPython le libère.</strong> Avec la maison 🏠 : tant que quelqu'un y habite, on la garde. Quand la dernière personne part, on la détruit.</p>
+<figure class="schema"><img src="../assets/introduction/axe2-compteur.svg" alt="Le compteur de références" width="680" height="375" loading="lazy"></figure>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Piège :</b> <code>del a</code> n'est <strong>pas</strong> un <code>free</code>. Il enlève seulement le nom <code>a</code>. Si <code>b</code> pointe encore vers l'objet, l'objet reste.</p></div></div>
+<p><strong>Le garbage collector (GC)</strong> s'occupe d'un cas spécial : deux objets qui se pointent l'un l'autre. Leur compteur ne descend jamais à 0, même si plus personne ne les utilise. Le GC les trouve et les libère.</p></div>
+</section>
+<section class="axe" id="axe-3" style="--c:#7c3aed">
+<div class="axe-head"><span class="num" aria-hidden="true">3</span><div><span class="lbl">Axe 3</span><h2>Tout est objet</h2></div><span class="deco" aria-hidden="true">📦</span></div>
+<div class="article"><p><strong>En C</strong>, un <code>int</code> est juste une valeur : il ne sait rien faire tout seul. <strong>En Python, chaque valeur est un objet</strong> : un nombre, un texte, une liste, et même une fonction. Un objet contient :</p>
+<ul>
+<li>des <strong>données</strong> : sa valeur</li>
+<li>des <strong>méthodes</strong> : des fonctions attachées à lui, qu'il sait faire</li>
+</ul>
+<p>J'appelle une méthode avec un <strong>point</strong>, comme <code>s.size()</code> sur un <code>std::string</code> en C++ :</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="s">"tomato"</span>.<span class="f">upper</span>()        <span class="m"># "TOMATO"</span>
+<span class="s">"tomato"</span>.<span class="f">capitalize</span>()   <span class="m"># "Tomato"</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe3-tout-est-objet.svg" alt="Tout est objet" width="680" height="260" loading="lazy"></figure>
+<p><strong>Demander le type d'un objet :</strong></p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="f">type</span>(<span class="n">5</span>)          <span class="m"># &lt;class 'int'&gt;</span>
+<span class="f">type</span>(<span class="s">"tomato"</span>)   <span class="m"># &lt;class 'str'&gt;</span>
+<span class="f">type</span>(print)      <span class="m"># &lt;class 'builtin_function_or_method'&gt;</span>
+</code></pre></div>
+<p>Même <code>print</code> est un objet, donc je peux lui donner un autre nom :</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>afficher = print
+<span class="f">afficher</span>(<span class="s">"Bonjour"</span>)   <span class="m"># Bonjour</span>
+</code></pre></div>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Piège 1 :</b> chaque type a ses propres méthodes. <code>(5).capitalize()</code> donne une <code>AttributeError</code>.</p></div></div>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Piège 2 :</b> une méthode de texte <strong>ne change pas</strong> le texte. Elle en <strong>renvoie un nouveau</strong> :</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>s = <span class="s">"tomato"</span>
+s.<span class="f">capitalize</span>()
+<span class="f">print</span>(s)             <span class="m"># tomato   rien n'a changé !</span>
+
+s = s.<span class="f">capitalize</span>()
+<span class="f">print</span>(s)             <span class="m"># Tomato</span>
+</code></pre></div></div></div>
+<h3>Que devient l'ancien texte en mémoire ?</h3>
+<p>Au moment de <code>s.capitalize()</code>, il y a <strong>deux objets</strong> : <code>"tomato"</code> et <code>"Tomato"</code>. Ensuite, tout dépend de qui a encore une référence.</p>
+<ul>
+<li><code>s.capitalize()</code> seul : <code>"Tomato"</code> n'a aucun nom, il est libéré tout de suite.</li>
+<li><code>s = s.capitalize()</code> : <code>s</code> déménage vers <code>"Tomato"</code>. L'ancien texte est libéré si plus rien ne pointe vers lui.</li>
+<li>Avec <code>t = s</code> avant : les deux objets restent, car chacun a un nom.</li>
+</ul>
+<p><em>Détail : un texte écrit directement dans mon code peut rester en mémoire plus longtemps, car le bytecode garde lui aussi une référence vers lui.</em></p></div>
+</section>
+<section class="axe" id="axe-4" style="--c:#c2410c">
+<div class="axe-head"><span class="num" aria-hidden="true">4</span><div><span class="lbl">Axe 4</span><h2>Mutable ou immuable ?</h2></div><span class="deco" aria-hidden="true">🪨</span></div>
+<div class="article"><ul>
+<li><strong>Mutable</strong> : ça change <strong>dans le même objet</strong>.</li>
+<li><strong>Immuable</strong> : ça crée <strong>un autre objet</strong>.</li>
+</ul>
+<p>L'image : une liste est un <strong>tableau blanc</strong>, j'écris et j'efface dessus. Un texte est <strong>gravé dans la pierre</strong> : pour le changer, je prends une autre pierre.</p>
+<table>
+<thead>
+<tr>
+<th>Immuable 🪨</th>
+<th>Mutable 📝</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>float</code>, <code>bool</code></td>
+<td><code>list</code></td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>dict</code></td>
+</tr>
+<tr>
+<td><code>tuple</code></td>
+<td><code>set</code></td>
+</tr>
+</tbody>
+</table>
+<div class="code"><span class="lang-tag">Python</span><pre><code>l = [<span class="n">1</span>, <span class="n">2</span>]
+l[<span class="n">0</span>] = <span class="n">9</span>          <span class="m"># OK : [9, 2]</span>
+
+s = <span class="s">"tomato"</span>
+s[<span class="n">0</span>] = <span class="s">"T"</span>        <span class="m"># TypeError : 'str' object does not support item assignment</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe4-mutable-immuable.svg" alt="Mutable ou immuable" width="680" height="350" loading="lazy"></figure>
+<div class="call warn"><span class="em" aria-hidden="true">👀</span><div><p><b>Attention :</b> <code>x = x + 1</code> marche avec un <code>int</code>, pourtant immuable. L'objet <code>5</code> n'est pas modifié : c'est le <strong>nom</strong> <code>x</code> qui déménage vers <code>6</code>.</p></div></div>
+<h3>Pourquoi Python fait ça ?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Choix</th>
+<th>Raison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>str</code></td>
+<td>immuable</td>
+<td><strong>sécurité</strong> : je peux partager sans danger</td>
+</tr>
+<tr>
+<td><code>list</code>, <code>dict</code></td>
+<td>mutable</td>
+<td><strong>rapidité</strong> : j'ajoute sans tout recopier</td>
+</tr>
+</tbody>
+</table>
+<h3>Et en C ?</h3>
+<p><strong>C copie la valeur, Python partage l'objet.</strong> Avec un pointeur, le C partage aussi, et le danger apparaît :</p>
+<div class="code"><span class="lang-tag">C</span><pre><code><span class="k">int</span> x = <span class="n">5</span>;
+<span class="k">int</span> y = x;            <span class="m">// copie : y restera à 5</span>
+<span class="k">int</span> *p = &amp;x;          <span class="m">// partage</span>
+x = x + <span class="n">1</span>;
+<span class="f">printf</span>(<span class="s">"%d\n"</span>, *p);   <span class="m">// 6</span>
+</code></pre></div>
+<p>Le C évite le problème en <strong>copiant</strong>, et Python l'évite avec des objets <strong>immuables</strong>.</p>
+<h3>Les variables Python se comportent comme des pointeurs</h3>
+<p>Dans CPython, chaque variable est vraiment un pointeur vers un objet (<code>PyObject *</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>L'équivalent en C, en simplifiant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x = 5</code></td>
+<td><code>x = adresse de l'objet 5</code></td>
+</tr>
+<tr>
+<td><code>y = x</code></td>
+<td><code>y = x;</code> : je copie <strong>l'adresse</strong>, pas l'objet</td>
+</tr>
+<tr>
+<td><code>x = x + 1</code></td>
+<td><code>x = nouvel_objet(*x + 1);</code></td>
+</tr>
+<tr>
+<td><code>l.append(3)</code></td>
+<td>je modifie ce qui est <strong>au bout</strong> du pointeur</td>
+</tr>
+<tr>
+<td><code>a is b</code></td>
+<td><code>a == b</code> : même adresse ?</td>
+</tr>
+<tr>
+<td><code>a == b</code></td>
+<td><code>*a == *b</code> : même contenu ?</td>
+</tr>
+</tbody>
+</table>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>À retenir :</b> en Python, toutes les variables se comportent comme des pointeurs, mais Python les gère à ma place : pas de <code>*</code>, pas de <code>&amp;</code>, pas de <code>malloc</code> ni de <code>free</code>.</p></div></div></div>
+</section>
+<section class="axe" id="axe-5" style="--c:#0f766e">
+<div class="axe-head"><span class="num" aria-hidden="true">5</span><div><span class="lbl">Axe 5</span><h2>Un typage dynamique, mais fort</h2></div><span class="deco" aria-hidden="true">🎯</span></div>
+<div class="article"><p><strong>1. Dynamique : le nom n'a pas de type.</strong> C'est l'<strong>objet</strong> qui a un type, et <code>x</code> peut aller vers un autre objet.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code>x = <span class="n">5</span>
+x = <span class="s">"tomato"</span>     <span class="m"># permis</span>
+</code></pre></div>
+<p><strong>2. Fort : Python ne mélange pas les types en cachette.</strong> Il ne devine pas si je veux <code>8</code> ou <code>"53"</code> : c'est à moi de choisir.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="n">5</span> + <span class="s">"3"</span>          <span class="m"># TypeError</span>
+<span class="n">5</span> + <span class="f">int</span>(<span class="s">"3"</span>)     <span class="m"># 8</span>
+<span class="f">str</span>(<span class="n">5</span>) + <span class="s">"3"</span>     <span class="m"># "53"</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qui a le type ?</td>
+<td>l'objet</td>
+<td>la variable</td>
+</tr>
+<tr>
+<td>Quand est-il vérifié ?</td>
+<td>à l'<strong>exécution</strong> : dynamique</td>
+<td>à la <strong>compilation</strong> : statique</td>
+</tr>
+<tr>
+<td>Mélange <code>5 + "3"</code></td>
+<td>erreur : <strong>fort</strong></td>
+<td>compile, mais donne un calcul d'adresse : plus <strong>faible</strong></td>
+</tr>
+</tbody>
+</table>
+<figure class="schema"><img src="../assets/introduction/axe5-input-et-int.svg" alt="input et int" width="680" height="255" loading="lazy"></figure>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Le piège :</b> <code>input()</code> donne <strong>toujours du texte</strong>, même si je tape un nombre. <code>"5" + "3"</code> ne donne pas d'erreur, mais <code>"53"</code> : le résultat est faux sans que Python me prévienne. De même, si je tape <code>4</code>, <code>input() * 2</code> donne <code>44</code>, et <code>int(input()) * 2</code> donne <code>8</code>.</p></div></div></div>
+</section>
+<section class="axe" id="axe-6" style="--c:#be123c">
+<div class="axe-head"><span class="num" aria-hidden="true">6</span><div><span class="lbl">Axe 6</span><h2>Comment une fonction reçoit ses arguments ?</h2></div><span class="deco" aria-hidden="true">📨</span></div>
+<div class="article"><p>En C, il y a la <strong>copie</strong> (<code>int n</code>) ou le <strong>pointeur</strong> (<code>int *n</code>). En Python, il y a <strong>une seule</strong> façon : la fonction reçoit une <strong>référence</strong>. Son paramètre est juste <strong>un nouveau nom</strong> sur le même objet. Appeler <code>f(x)</code> avec <code>def f(n):</code>, c'est comme écrire <code>n = x</code>.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">plus_un</span>(n):
+    n = n + <span class="n">1</span>        <span class="m"># n déménage vers un autre objet</span>
+
+x = <span class="n">5</span>
+<span class="f">plus_un</span>(x)
+<span class="f">print</span>(x)             <span class="m"># 5   x n'a pas bougé</span>
+</code></pre></div>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">ajoute</span>(l):
+    l.<span class="f">append</span>(<span class="n">3</span>)      <span class="m"># modifie l'objet partagé</span>
+
+a = [<span class="n">1</span>, <span class="n">2</span>]
+<span class="f">ajoute</span>(a)
+<span class="f">print</span>(a)             <span class="m"># [1, 2, 3]   a voit le changement</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe6-arguments.svg" alt="Les arguments d'une fonction" width="680" height="470" loading="lazy"></figure>
+<p><strong>L'équivalent en C :</strong> la fonction reçoit une <strong>copie du pointeur</strong>. <code>n = ...</code> change seulement ma copie. <code>l.append(3)</code> modifie ce qui est au bout du pointeur.</p>
+<div class="call dont"><span class="em" aria-hidden="true">⚠️</span><div><p><b>Piège :</b> dans une fonction, <code>l = [9]</code> ne change pas la liste dehors, car seul le nom <code>l</code> déménage.</p></div></div>
+<p><strong>Faire sortir une nouvelle valeur :</strong> avec <code>return</code>. Sans <code>return</code>, une fonction Python renvoie <code>None</code>.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">plus_un</span>(n):
+    <span class="k">return</span> n + <span class="n">1</span>
+
+x = <span class="n">5</span>
+x = <span class="f">plus_un</span>(x)       <span class="m"># x vaut 6</span>
+</code></pre></div></div>
+</section>
+<section class="axe" id="axe-7" style="--c:#4f46e5">
+<div class="axe-head"><span class="num" aria-hidden="true">7</span><div><span class="lbl">Axe 7</span><h2>La pile d'appels et la récursivité</h2></div><span class="deco" aria-hidden="true">📚</span></div>
+<div class="article"><p><strong>La pile d'appels.</strong> Chaque fois que j'appelle une fonction, Python lui crée un <strong>cadre</strong> (<em>frame</em>) : un petit espace avec ses propres variables. Les cadres s'empilent comme des assiettes. Quand une fonction se termine, son cadre est enlevé. C'est la même idée que la <em>stack</em> en C.</p>
+<p><strong>La récursivité</strong>, c'est une fonction qui <strong>s'appelle elle-même</strong>. Il lui faut un <strong>cas d'arrêt</strong> et un appel <strong>plus petit</strong>, qui se rapproche de l'arrêt.</p>
+<div class="code"><span class="lang-tag">Python</span><pre><code><span class="k">def</span> <span class="f">compte</span>(n):
+    <span class="k">if</span> n == <span class="n">0</span>:           <span class="m"># cas d'arrêt</span>
+        <span class="f">print</span>(<span class="s">"Fin"</span>)
+        <span class="k">return</span>
+    <span class="f">print</span>(n)
+    <span class="f">compte</span>(n - <span class="n">1</span>)        <span class="m"># appel plus petit</span>
+
+<span class="f">compte</span>(<span class="n">3</span>)                <span class="m"># 3, 2, 1, Fin</span>
+</code></pre></div>
+<figure class="schema"><img src="../assets/introduction/axe7-pile-appels.svg" alt="La pile d'appels" width="680" height="310" loading="lazy"></figure>
+<p><strong>L'ordre du <code>print</code> compte :</strong> avant l'appel, il s'exécute en montant (3, 2, 1). Après l'appel, il s'exécute en redescendant (1, 2, 3).</p>
+<p><strong>Sans cas d'arrêt</strong>, les cadres s'empilent sans fin. En C, ça finit souvent en <em>stack overflow</em>. Python s'arrête vers <strong>1000 appels</strong> par défaut : <code>RecursionError: maximum recursion depth exceeded</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Boucle</th>
+<th>Récursivité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mémoire</td>
+<td>un seul cadre</td>
+<td>un cadre par appel</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>aucune</td>
+<td>environ 1000 appels par défaut</td>
+</tr>
+<tr>
+<td>Utile pour</td>
+<td>répéter simplement</td>
+<td>les problèmes qui contiennent le même problème en plus petit, comme des dossiers dans des dossiers</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="axe" id="axe-8" style="--c:#b45309">
+<div class="axe-head"><span class="num" aria-hidden="true">8</span><div><span class="lbl">Axe 8</span><h2>Le savais-tu ?</h2></div><span class="deco" aria-hidden="true">💡</span></div>
+<div class="article"><h3>Pourquoi un <code>int</code> ne déborde jamais ?</h3>
+<p>En C, un <code>int</code> a une taille fixe, en général 4 octets. Le maximum est donc 2 147 483 647, et au-delà, ça déborde (<em>overflow</em>). En Python, l'objet <code>int</code> <strong>grandit</strong> quand le nombre grandit : <code>2147483647 + 1</code> donne <code>2147483648</code>, sans problème.</p>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Taille de l'objet (Python 3.13, 64 bits)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code></td>
+<td>28 octets</td>
+</tr>
+<tr>
+<td><code>2 ** 100</code></td>
+<td>40 octets</td>
+</tr>
+<tr>
+<td><code>2 ** 1000</code></td>
+<td>160 octets</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le prix à payer :</strong> même le petit <code>5</code> prend 28 octets, contre 4 en C, car l'objet contient aussi son type et son compteur de références.</p>
+<h3>Pourquoi Python est plus lent que le C ?</h3>
+<figure class="schema"><img src="../assets/introduction/axe8-python-plus-lent.svg" alt="Python fait plus d'étapes" width="680" height="255" loading="lazy"></figure>
+<p><strong>Alors pourquoi l'utiliser en IA et en calcul ?</strong> Parce que Python sert de <strong>chef d'orchestre</strong> 🎼 : j'écris quelques lignes simples, et le gros calcul est fait par des bibliothèques comme NumPy ou PyTorch, écrites surtout en C et C++.</p>
+<p>Exemple, pour additionner 10 millions de nombres (temps mesurés sur une machine, ils changent selon l'ordinateur) :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Temps mesuré</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ma propre boucle <code>for</code></td>
+<td>0,46 s</td>
+</tr>
+<tr>
+<td><code>sum(range(n))</code>, qui est écrit en C</td>
+<td>0,17 s</td>
+</tr>
+</tbody>
+</table>
+<div class="call tip"><span class="em" aria-hidden="true">💡</span><div><p><b>À retenir :</b> Python me fait gagner du temps quand <strong>j'écris</strong> le code, et le C quand il <strong>s'exécute</strong>.</p></div></div></div>
+</section>
+</div></div>
+
+<!-- Liens précédent / suivant : remplis par modules.js. -->
+<div class="pn" id="pn" data-module="introduction"></div>
+</main><footer><div class="wrap"><span>© 2026 Hanane AIT BAH · haait-ba</span><span>1337 Coding School · 42 Network · <a href="https://github.com/ItsHaname/python_pool">Source</a> · <a href="https://www.linkedin.com/in/hanane-ait-bah-746ba5357/">LinkedIn</a></span></div></footer><script src="../i18n.js"></script><script src="../modules.js"></script><script data-goatcounter="https://hanan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

@@ -42,7 +42,11 @@ var MODULES = [
   // Accueil : une carte par module, avec la page de notes (si elle existe) et le code sur GitHub.
   var grid = document.getElementById("modules-grid");
   if (grid) {
-    grid.innerHTML = MODULES.map(function (m) {
+    var intro = '<a class="card mod intro-card" href="modules/introduction.html" style="--c:#2563eb"><span class="status">' + bi({ fr: "À lire en premier", en: "Start here" }) + "</span>" +
+      '<div class="ic">' + ICON + '</div><div class="lbl">Python</div><h3>Introduction</h3><p>' +
+      bi({ fr: "Comment Python exécute mon code et ce qui se passe en mémoire, en 8 axes avec des schémas.", en: "How Python runs my code and what happens in memory, in 8 topics with diagrams." }) +
+      '</p><div class="go">' + bi({ fr: "Lire l'introduction →", en: "Read the introduction →" }) + "</div></a>";
+    grid.innerHTML = intro + MODULES.map(function (m) {
       var links = "";
       if (m.page) links += '<a href="modules/module-' + m.id + '.html">' + bi({ fr: "Mes notes →", en: "My notes →" }) + "</a>";
       if (m.status !== "todo") links += '<a href="' + REPO + m.code + '">' + bi({ fr: "Code sur GitHub ↗", en: "Code on GitHub ↗" }) + "</a>";
@@ -59,10 +63,13 @@ var MODULES = [
   // Page de notes : liens précédent / suivant parmi les modules qui ont une page.
   var pn = document.getElementById("pn");
   if (pn) {
+    // L'introduction n'est pas un module : i vaut -1, donc "suivant" est la première page (Module 00).
     var i = pages.map(function (m) { return m.id; }).indexOf(pn.getAttribute("data-module"));
     var prev = pages[i - 1], next = pages[i + 1];
     var left = prev
       ? '<a href="module-' + prev.id + '.html"><small>' + bi({ fr: "← Module précédent", en: "← Previous module" }) + "</small>" + name(prev) + "</a>"
+      : i === 0
+      ? '<a href="introduction.html"><small>' + bi({ fr: "← Avant", en: "← Before" }) + "</small>Introduction</a>"
       : '<a href="../index.html#modules"><small>' + bi({ fr: "← Retour", en: "← Back" }) + "</small>" + bi({ fr: "Accueil", en: "Home" }) + "</a>";
     var right = next
       ? '<a class="r" href="module-' + next.id + '.html"><small>' + bi({ fr: "Module suivant →", en: "Next module →" }) + "</small>" + name(next) + "</a>"
