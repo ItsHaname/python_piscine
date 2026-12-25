@@ -13,7 +13,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://itshaname.github.io/python_piscine/">🌻 Visit the site (English / French)</a>
+  <a href="https://itshaname.github.io/python_piscine/">My notes</a>
 </h3>
 
 <p align="center">
