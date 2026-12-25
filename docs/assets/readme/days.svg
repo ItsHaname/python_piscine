@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" role="img" aria-labelledby="t" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="23">
+<title id="t">The concept of each day, on a sunflower growing from day 00 to day 10</title>
+<rect width="1000" height="900" rx="20" fill="#0f172a"/>
+<path d="M0 820H1000V880a20 20 0 0 1-20 20H20a20 20 0 0 1-20-20z" fill="#3b2a1e"/>
+<path d="M0 820H1000" stroke="#6b4a32" stroke-width="4"/>
+<path d="M500 858V120" stroke="#22c55e" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="500" cy="862" rx="17" ry="12" fill="#d6a86c"/>
+<text x="536" y="870" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">00</tspan><tspan dx="14">Python basics</tspan></text>
+<path d="M500 768q26 -38 68 -30q-14 36 -68 30z" fill="#4ade80"/>
+<text x="584" y="754" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">01</tspan><tspan dx="14">Classes and objects</tspan></text>
+<path d="M500 714q-26 -38 -68 -30q14 36 68 30z" fill="#16a34a"/>
+<text x="416" y="700" text-anchor="end" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">02</tspan><tspan dx="14">Exception handling</tspan></text>
+<path d="M500 660q26 -38 68 -30q-14 36 -68 30z" fill="#4ade80"/>
+<text x="584" y="646" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">03</tspan><tspan dx="14">Data structures</tspan></text>
+<path d="M500 606q-26 -38 -68 -30q14 36 68 30z" fill="#16a34a"/>
+<text x="416" y="592" text-anchor="end" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">04</tspan><tspan dx="14">Files</tspan></text>
+<path d="M500 552q26 -38 68 -30q-14 36 -68 30z" fill="#4ade80"/>
+<text x="584" y="538" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">05</tspan><tspan dx="14">Abstract classes</tspan></text>
+<path d="M500 498q-26 -38 -68 -30q14 36 68 30z" fill="#16a34a"/>
+<text x="416" y="484" text-anchor="end" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">05 bis</tspan><tspan dx="14">Abstract architecture</tspan></text>
+<path d="M500 444q26 -38 68 -30q-14 36 -68 30z" fill="#4ade80"/>
+<text x="584" y="430" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">06</tspan><tspan dx="14">Imports and packages</tspan></text>
+<path d="M500 390q-26 -38 -68 -30q14 36 68 30z" fill="#16a34a"/>
+<text x="416" y="376" text-anchor="end" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">06 bis</tspan><tspan dx="14">Python toolchain</tspan></text>
+<path d="M500 336q26 -38 68 -30q-14 36 -68 30z" fill="#4ade80"/>
+<text x="584" y="322" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">07</tspan><tspan dx="14">Design patterns</tspan></text>
+<path d="M500 282q-26 -38 -68 -30q14 36 68 30z" fill="#16a34a"/>
+<text x="416" y="268" text-anchor="end" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">08</tspan><tspan dx="14">Virtual environments</tspan></text>
+<path d="M500 228q26 -38 68 -30q-14 36 -68 30z" fill="#4ade80"/>
+<text x="584" y="214" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">09</tspan><tspan dx="14">Data validation</tspan></text>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(0.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(22.5 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(45.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(67.5 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(90.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(112.5 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(135.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(157.5 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(180.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(202.5 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(225.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(247.5 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(270.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(292.5 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(315.0 500 95)"/>
+<ellipse cx="500" cy="55" rx="11" ry="25" fill="#facc15" transform="rotate(337.5 500 95)"/>
+<circle cx="500" cy="95" r="28" fill="#78350f"/>
+<text x="584" y="103" text-anchor="start" fill="#f8fafc"><tspan fill="#4ade80" font-weight="700">10</tspan><tspan dx="14">Functional programming</tspan></text>
+</svg>
