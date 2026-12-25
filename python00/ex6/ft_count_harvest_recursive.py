@@ -1,11 +1,11 @@
-def     helper(day:int, sum:int):
-    if (day > sum):
+def helper(day: int, total: int) -> None:
+    if day > total:
         return
     print(f"Day {day}")
-    helper(day + 1,sum)
+    helper(day + 1, total)
 
-def ft_count_harvest_recursive():
-    day = int(input("Days until harvest:"))
-    helper(1,day)
+
+def ft_count_harvest_recursive() -> None:
+    days = int(input("Days until harvest: "))
+    helper(1, days)
     print("Harvest time!")
-ft_count_harvest_recursive()
