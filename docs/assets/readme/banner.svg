@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="t d" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
-<title id="t">Python Pool</title>
+<title id="t">Python Piscine</title>
 <desc id="d">A row of thirteen plants growing from a seed to a sunflower, one for each module.</desc>
 <rect width="1200" height="380" rx="20" fill="#0f172a"/>
-<text x="64" y="112" font-size="60" font-weight="700" fill="#f8fafc"><tspan fill="#4ade80">&gt;&gt;&gt;</tspan><tspan dx="28">Python Pool</tspan></text>
+<text x="64" y="112" font-size="60" font-weight="700" fill="#f8fafc"><tspan fill="#4ade80">&gt;&gt;&gt;</tspan><tspan dx="28">Python Piscine</tspan></text>
 <text x="64" y="156" font-size="22" fill="#94a3b8">13 modules, from the first print() to full bloom</text>
 <path d="M0 316H1200V360a20 20 0 0 1-20 20H20a20 20 0 0 1-20-20z" fill="#3b2a1e"/>
 <path d="M0 316H1200" stroke="#6b4a32" stroke-width="4"/>

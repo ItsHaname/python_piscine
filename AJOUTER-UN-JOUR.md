@@ -49,4 +49,4 @@ git commit -m "Module 01"
 git push
 ```
 
-Le site est mis à jour sur https://itshaname.github.io/python_pool/ en une ou deux minutes.
+Le site est mis à jour sur https://itshaname.github.io/python_piscine/ en une ou deux minutes.

@@ -1,10 +1,10 @@
 // Liste des 13 modules de la Piscine Python, dans l'ordre de l'holy graph.
 // Chaque module a une carte sur l'accueil, avec un lien vers son code sur GitHub.
 //   status : "done" (Terminé ✓), "wip" (En cours) ou "todo" (À faire)
-//   code   : nom du dossier dans le dépôt python_pool
+//   code   : nom du dossier dans le dépôt python_piscine
 //   page   : true quand la page de notes docs/modules/module-XX.html existe
 //            (seules ces pages apparaissent dans les liens précédent / suivant)
-var REPO = "https://github.com/ItsHaname/python_pool/tree/main/";
+var REPO = "https://github.com/ItsHaname/python_piscine/tree/main/";
 var MODULES = [
   { id: "00", status: "done", page: true, code: "python00", color: "#2563eb",
     title: { fr: "Les bases de Python", en: "Python basics" },
