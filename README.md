@@ -68,7 +68,7 @@ python_pool/
 ---
 
 <p align="center">
-  Made by <b>Hanane AIT BAH</b> (<code>haait-ba</code>) at 1337<br>
+  Made by <b>Hanane AIT BAH</b> (<code>haait-ba</code>) at 1337 <a href="https://mliaedu.toubkalit.com/verify-certificate/11-c8ac8371-6886-4158-bac0-8fb5ec7603e0-1798056518112" title="Python OOP certificate">🎓</a><br>
   <a href="https://github.com/ItsHaname">GitHub</a> ·
   <a href="https://www.linkedin.com/in/hanane-ait-bah-746ba5357/">LinkedIn</a> ·
   <a href="https://itshaname.github.io/">Other projects</a>
